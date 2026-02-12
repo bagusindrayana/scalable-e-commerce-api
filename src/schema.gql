@@ -1,0 +1,128 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input AddToCartInput {
+  productId: String!
+  quantity: Int!
+}
+
+type Cart {
+  createdAt: DateTime!
+  id: ID!
+  items: [CartItem!]!
+  updatedAt: DateTime!
+  userId: String!
+}
+
+type CartItem {
+  cartId: String!
+  id: ID!
+  product: Product!
+  productId: String!
+  quantity: Int!
+}
+
+input CreateProductInput {
+  category: String!
+  description: String
+  initialStock: Int!
+  name: String!
+  price: Float!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Inventory {
+  id: ID!
+  productId: String!
+  stock: Int!
+  updatedAt: DateTime!
+}
+
+type Mutation {
+  addToCart(input: AddToCartInput!): CartItem!
+  clearCart: Boolean!
+  createOrder(paymentMethod: String!): Order!
+  createProduct(createProductInput: CreateProductInput!): Product!
+  removeFromCart(productId: String!): CartItem!
+  removeProduct(id: ID!): Product!
+  updateOrderStatus(id: ID!, status: OrderStatus!): Order!
+}
+
+type Order {
+  createdAt: DateTime!
+  id: ID!
+  items: [OrderItem!]!
+  payment: Payment
+  status: OrderStatus!
+  totalAmount: Float!
+  updatedAt: DateTime!
+  userId: String!
+}
+
+type OrderItem {
+  id: ID!
+  orderId: String!
+  price: Float!
+  product: Product!
+  productId: String!
+  quantity: Int!
+}
+
+enum OrderStatus {
+  CANCELLED
+  DELIVERED
+  PENDING
+  PROCESSING
+  SHIPPED
+}
+
+type PaginatedProducts {
+  data: [Product!]!
+  meta: ProductMeta!
+}
+
+type Payment {
+  amount: Float!
+  createdAt: DateTime!
+  id: ID!
+  orderId: String!
+  paymentMethod: String!
+  status: PaymentStatus!
+}
+
+enum PaymentStatus {
+  COMPLETED
+  FAILED
+  PENDING
+  REFUNDED
+}
+
+type Product {
+  category: String!
+  createdAt: DateTime!
+  description: String
+  id: ID!
+  inventory: Inventory
+  name: String!
+  price: Float!
+  updatedAt: DateTime!
+}
+
+type ProductMeta {
+  lastPage: Int!
+  page: Int!
+  total: Int!
+}
+
+type Query {
+  cart: Cart!
+  order(id: ID!): Order!
+  orders: [Order!]!
+  product(id: ID!): Product!
+  products(category: String, limit: Int, page: Int, search: String): PaginatedProducts!
+}
